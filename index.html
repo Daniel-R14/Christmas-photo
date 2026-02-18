@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Christmas Gallery</title>
+
+<style>
+/* ===== GENERAL ===== */
+body {
+    font-family: "Times New Roman", Times, serif;
+    margin: 0;
+    background: linear-gradient(to right, #f5f7fa, #e4e8f0);
+    color: #333;
+}
+
+/* ===== MENU ===== */
+nav {
+    background: #222;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 25px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #f0c040;
+}
+
+/* ===== SECTIONS ===== */
+section {
+    display: none;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section.active {
+    display: block;
+}
+
+/* ===== TITLES ===== */
+h1 {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+/* ===== ABOUT TEXT ===== */
+.about-text {
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.6;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 20px 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+
+    opacity: 0;
+    transform: translateY(-30px);
+    animation: fadeInText 1s forwards 0.2s;
+}
+
+@keyframes fadeInText {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== IMAGE GRID ===== */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.image-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+
+    /* automatic stagger pop-in */
+    opacity: 0;
+    transform: scale(0.5) rotate(10deg);
+    animation: popIn 0.8s forwards;
+    animation-delay: calc(var(--i) * 0.1s);
+}
+
+.image-item img:hover {
+    transform: scale(1.05);
+}
+
+.caption {
+    margin-top: 8px;
+    font-size: 16px;
+    text-align: center;
+    color: #333;
+}
+
+@keyframes popIn {
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* ===== HOME IMAGE ANIMATION ===== */
+.home-img {
+    opacity: 0;
+    transform: translateY(-100px) scale(0.5) rotate(15deg);
+    animation: homePopIn 1s forwards;
+}
+
+@keyframes homePopIn {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+/* ===== LIGHTBOX ===== */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 15px;
+}
+
+.close, .prev, .next {
+    position: fixed;
+    font-size: 45px;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+}
+
+.close { top: 20px; right: 30px; }
+.prev { left: 40px; top: 50%; transform: translateY(-50%); }
+.next { right: 40px; top: 50%; transform: translateY(-50%); }
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #222;
+    color: white;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav>
+    <a id="menu-home">Home</a>
+    <a id="menu-gallery">Gallery</a>
+</nav>
+
+<!-- HOME SECTION -->
+<section id="home" class="active">
+    <h1>Welcome to My Gallery</h1>
+
+    <div class="about-text">
+        <p>
+            This Christmas, I am celebrating in <strong>Ivory Coast</strong> with my family after 2 long years. 
+            I wanted to capture these precious moments, the decorations, the food, the smiles, and the joy of being together again.
+        </p>
+    </div>
+
+    <div class="image-grid">
+        <!-- Only one main photo on Home -->
+        <div class="image-item">
+            <img src="PHOTO-2025-12-24-14-59-31 6.jpg" alt="Gift wrapping station" class="home-img">
+            <p class="caption">Gift wrapping station</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section id="gallery">
+    <h1>My Photo Gallery</h1>
+
+    <div class="image-grid">
+        <!-- All gallery images, use --i for stagger -->
+        <div class="image-item" style="--i:0">
+            <img src="IMG_5018.jpeg" alt="Christmas tree decorated in Ivory Coast">
+            <p class="caption">Christmas tree decorated in Ivory Coast</p>
+        </div>
+        <div class="image-item" style="--i:1">
+            <img src="IMG_5076.jpeg" alt="Family preparing Christmas dinner">
+            <p class="caption">Family preparing Christmas dinner</p>
+        </div>
+        <div class="image-item" style="--i:2">
+            <img src="IMG_5181.jpeg" alt="Christmas gifts under the tree">
+            <p class="caption">Christmas gifts under the tree</p>
+        </div>
+        <div class="image-item" style="--i:3">
+            <img src="IMG_5445.JPG" alt="Festive table setting">
+            <p class="caption">Festive table setting</p>
+        </div>
+        <div class="image-item" style="--i:4">
+            <img src="IMG_5449.JPG" alt="Family together around the table">
+            <p class="caption">Family together around the table</p>
+        </div>
+        <div class="image-item" style="--i:5">
+            <img src="IMG_5451.JPG" alt="Decorations in the living room">
+            <p class="caption">Decorations in the living room</p>
+        </div>
+        <div class="image-item" style="--i:6">
+            <img src="IMG_5454.JPG" alt="Kids opening gifts">
+            <p class="caption">Kids opening gifts</p>
+        </div>
+        <div class="image-item" style="--i:7">
+            <img src="IMG_5803.JPG" alt="Christmas dinner prepared">
+            <p class="caption">Christmas dinner prepared</p>
+        </div>
+        <div class="image-item" style="--i:8">
+            <img src="IMG_5805.JPG" alt="Family smiling for photo">
+            <p class="caption">Family smiling for photo</p>
+        </div>
+        <div class="image-item" style="--i:9">
+            <img src="IMG_5806.JPG" alt="Christmas tree lights on">
+            <p class="caption">Christmas tree lights on</p>
+        </div>
+        <div class="image-item" style="--i:10">
+            <img src="IMG_5913.jpeg" alt="Family together smiling">
+            <p class="caption">Family together smiling</p>
+        </div>
+        <div class="image-item" style="--i:11">
+            <img src="IMG_5915.jpeg" alt="Christmas feast">
+            <p class="caption">Christmas feast</p>
+        </div>
+        <div class="image-item" style="--i:12">
+            <img src="IMG_5920.jpeg" alt="Evening decorations">
+            <p class="caption">Evening decorations</p>
+        </div>
+        <div class="image-item" style="--i:13">
+            <img src="IMG_5955.jpeg" alt="Christmas cake">
+            <p class="caption">Christmas cake</p>
+        </div>
+        <div class="image-item" style="--i:14">
+            <img src="IMG_5956.jpeg" alt="Family around Christmas tree">
+            <p class="caption">Family around Christmas tree</p>
+        </div>
+        <div class="image-item" style="--i:14">
+            <img src="PHOTO-2025-12-24-14-50-17.jpg" alt="Family around Christmas tree">
+            <p class="caption">Family around Christmas tree</p>
+        </div>
+        <div class="image-item" style="--i:14">
+            <img src="PHOTO-2025-12-24-14-59-31 6.jpg" alt="Family around Christmas tree">
+            <p class="caption">Family around Christmas tree</p>
+        </div>
+    </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+    <span class="close" id="close">&times;</span>
+    <span class="prev" id="prev">&#10094;</span>
+    <span class="next" id="next">&#10095;</span>
+    <img id="lightbox-img">
+</div>
+
+<!-- FOOTER -->
+<footer>
+    &copy; 2026 My Photo Website. All Rights Reserved By Daniel R Kouassi.
+</footer>
+
+<script>
+/* ===== MENU SWITCH ===== */
+const homeSection = document.getElementById('home');
+const gallerySection = document.getElementById('gallery');
+
+document.getElementById('menu-home').onclick = () => {
+    homeSection.classList.add('active');
+    gallerySection.classList.remove('active');
+};
+
+document.getElementById('menu-gallery').onclick = () => {
+    homeSection.classList.remove('active');
+    gallerySection.classList.add('active');
+};
+
+/* ===== LIGHTBOX ===== */
+const images = document.querySelectorAll('.image-grid img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeBtn = document.getElementById('close');
+const nextBtn = document.getElementById('next');
+const prevBtn = document.getElementById('prev');
+
+let currentIndex = 0;
+
+function showImage(index) {
+    currentIndex = index;
+    lightboxImg.src = images[currentIndex].src;
+    lightbox.classList.add('show');
+}
+
+images.forEach((img, index) => {
+    img.addEventListener('click', () => showImage(index));
+});
+
+nextBtn.onclick = () => {
+    currentIndex = (currentIndex + 1) % images.length;
+    lightboxImg.src = images[currentIndex].src;
+};
+
+prevBtn.onclick = () => {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    lightboxImg.src = images[currentIndex].src;
+};
+
+closeBtn.onclick = () => {
+    lightbox.classList.remove('show');
+};
+
+lightbox.onclick = (e) => {
+    if (e.target === lightbox) {
+        lightbox.classList.remove('show');
+    }
+};
+</script>
+
+</body>
+</html>
